@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=HTTP Upload
+Comment=Upload the screenshot and copy the resulting URL to the clipboard
+Exec=/path/to/SpectacleHttpUpload/upload.sh %f
+Icon=cloud-upload
+Terminal=false
+NoDisplay=false
+MimeType=image/png;image/jpeg;image/gif;image/bmp;image/webp;video/webm;
+Categories=Graphics;
