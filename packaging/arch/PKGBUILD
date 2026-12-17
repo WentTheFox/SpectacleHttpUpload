@@ -1,0 +1,33 @@
+# Maintainer: WentTheFox <mail@went.tf>
+# The signed package repository (WentTheFox/pacman-repo, https://pacman.went.tf) builds this file from the newest
+# vX.Y.Z tag and sets pkgver/pkgrel itself; release-please keeps pkgver here current (the marker on the pkgver line).
+pkgname=spectacle-http-upload
+pkgver=0.1.0 # x-release-please-version
+pkgrel=1
+pkgdesc='Spectacle export target: uploads a screenshot to your own HTTP endpoint and copies the URL'
+arch=(any)
+url='https://github.com/WentTheFox/SpectacleHttpUpload'
+license=(Unlicense)
+depends=(bash curl jq)
+makedepends=(git)
+optdepends=('spectacle: the screenshot tool this plugs into'
+            'wl-clipboard: copy the URL on Wayland'
+            'xclip: copy the URL on X11'
+            'libnotify: desktop notifications')
+install=spectacle-http-upload.install
+source=("$pkgname::git+$url.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+package() {
+    cd "$pkgname"
+    install -Dm755 upload.sh "$pkgdir/usr/bin/spectacle-http-upload"
+    install -Dm644 spectacle-http-upload.desktop -t "$pkgdir/usr/share/applications"
+    # the .desktop file points at a checkout of the repository
+    sed -i 's|^Exec=.*|Exec=/usr/bin/spectacle-http-upload %f|' "$pkgdir/usr/share/applications/spectacle-http-upload.desktop"
+    if ! grep -q '^Exec=/usr/bin/spectacle-http-upload %f$' "$pkgdir/usr/share/applications/spectacle-http-upload.desktop"; then
+        echo 'the Exec patch no longer matches: update the PKGBUILD' >&2; return 1
+    fi
+    install -Dm644 .env.example "$pkgdir/usr/share/doc/$pkgname/env.example"
+    install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+    install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+}

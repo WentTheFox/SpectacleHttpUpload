@@ -1,0 +1,8 @@
+post_install() {
+    cat <<'MSG'
+==> Configure the endpoint (the file holds an upload key, keep it private):
+      install -Dm600 /usr/share/doc/spectacle-http-upload/env.example ~/.config/spectacle-http-upload/env
+      $EDITOR ~/.config/spectacle-http-upload/env
+    Then "HTTP Upload" appears in Spectacle's Export menu (log out and in once if it does not).
+MSG
+}

@@ -7,7 +7,9 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
-ENV_FILE="$SCRIPT_DIR/.env"
+# the config lives in the user's config directory (a packaged script has no writable folder); a .env next to the script still works
+ENV_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/spectacle-http-upload/env"
+[[ -f "$ENV_FILE" ]] || ENV_FILE="$SCRIPT_DIR/.env"
 
 notify_fail() {
 	notify-send -u critical "Upload failed" "$1" 2>/dev/null || true
