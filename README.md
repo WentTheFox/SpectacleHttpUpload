@@ -51,14 +51,14 @@ The fields are:
 
 ### Vulpload
 
-For [Vulpload](https://vulpload.went.tf), point `UPLOAD_URL` at the `/api/upload` endpoint and send the account's root upload key as `upload_key`. The optional `domain` field selects the verified file domain the uploaded file is served from (for the public instance that is `i.went.tf`; the old `went.tf` alias is also accepted):
+For [Vulpload](https://vulpload.went.tf), point `UPLOAD_URL` at your instance's `/api/upload` endpoint and send the account's root upload key as `upload_key`. The optional `domain` field selects the verified custom domain your uploaded files are served from — use your own domain, or omit it when uploading directly to a verified domain host:
 
 ```ini
-UPLOAD_URL=https://vulpload.went.tf/api/upload
+UPLOAD_URL=https://vulpload.example.com/api/upload
 CUSTOM_FIELD_NAME=upload_key
 CUSTOM_FIELD_VALUE=your-root-upload-key
 CUSTOM_FIELD2_NAME=domain
-CUSTOM_FIELD2_VALUE=i.went.tf
+CUSTOM_FIELD2_VALUE=files.example.com
 ```
 
 ### Trying it out
