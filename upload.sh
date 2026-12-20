@@ -37,19 +37,21 @@ if [[ -n "${CUSTOM_FIELD2_NAME:-}" ]]; then
 	form_args+=(-F "${CUSTOM_FIELD2_NAME}=${CUSTOM_FIELD2_VALUE}")
 fi
 
-response="$(curl -sS -w '\n%{http_code}' \
+if ! response="$(curl -sS -L --post301 --post302 --post303 -w '\n%{http_code}' \
 	"${form_args[@]}" \
-	"${UPLOAD_URL}")"
+	"${UPLOAD_URL}")"; then
+	notify_fail "Upload request failed"
+fi
 
 http_code="${response##*$'\n'}"
 body="${response%$'\n'*}"
 
 if [[ "$http_code" != "200" ]]; then
-	message="$(jq -r 'if type == "object" and has("message") then .message else (.. | strings) end' <<<"$body" 2>/dev/null | head -n1)"
+	message="$(jq -r 'if type == "object" and has("message") then .message else (.. | strings) end' <<<"$body" 2>/dev/null | head -n1 || true)"
 	notify_fail "${message:-HTTP $http_code}"
 fi
 
-url="$(jq -r '.full' <<<"$body")"
+url="$(jq -r '.full' <<<"$body" 2>/dev/null || true)"
 [[ -n "$url" && "$url" != "null" ]] || notify_fail "Unexpected response: $body"
 
 if command -v wl-copy &>/dev/null; then
